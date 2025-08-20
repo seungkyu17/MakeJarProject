@@ -228,16 +228,58 @@ public class MemberDao extends SuperDao{
             } catch (Exception ex) {
                 ex.printStackTrace();
             }
-
         }
         return members;
     }
 
     public List<Member> findByGender(String gender) {
         //성별 컬럼 gender을 사용하여 특정 성별의 회원들만 조회합니다.
+        PreparedStatement pstmt = null;
+        ResultSet rs = null;
+        Connection conn = null;
+
         String sql = "select * from members where gender = ? ";
 
         List<Member> members = new ArrayList<Member>();
+
+        try {
+            conn = super.getConnection();
+            pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1, gender);
+            rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                Member bean = new Member();
+                bean.setId(rs.getString("id"));
+                bean.setName(rs.getString("name"));
+                bean.setPassword(rs.getString("password"));
+                bean.setGender(rs.getString("gender"));
+                bean.setBirth(rs.getString("birth"));
+                bean.setMarriage(rs.getString("marriage"));
+                bean.setSalary(rs.getInt("salary"));
+                bean.setAddress(rs.getString("address"));
+                bean.setManager(rs.getString("manager"));
+
+                members.add(bean);
+            }
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        } finally {
+            try {
+                if (rs != null) {
+                    rs.close();
+                }
+                if (pstmt != null) {
+                    pstmt.close();
+                }
+                if (conn != null) {
+                    conn.close();
+                }
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
+        }
 
         return members;
     }
