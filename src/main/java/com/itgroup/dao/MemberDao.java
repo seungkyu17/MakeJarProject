@@ -15,7 +15,6 @@ public class MemberDao extends SuperDao{
     public int updateData(Member bean) {
         //수정된 나의 정보 bean을 사용하여 데이터 베이스에 수정합니다.
         int cnt = -1;
-
         String sql = "update members set name = ?, password = ?, gender = ?, birth = ?, marriage = ?, salary = ?, address = ?, manager = ?";
         sql += " where id = ? ";
 
@@ -38,7 +37,6 @@ public class MemberDao extends SuperDao{
 
             cnt = pstmt.executeUpdate();
             conn.commit();
-
         }catch(Exception e){
             e.printStackTrace();
             try{
@@ -61,7 +59,6 @@ public class MemberDao extends SuperDao{
     public int insertData(Member bean) {
         //웹 페이지에서 회원 정보를 입력하고 '가입' 버튼을 눌렀습니다.
         int cnt = -1;
-
         String sql = "insert into members(id, name, password, gender, birth, marriage, salary, address, manager)";
         sql += " values(?, ?, ?, ?, ?, ?, ?, ?, ?)";
 
@@ -118,10 +115,8 @@ public class MemberDao extends SuperDao{
             if (rs.next()) {
                 cnt = rs.getInt("cnt");
             }
-
         } catch (SQLException e) {
             throw new RuntimeException(e);
-
         } finally {
             try {
                 if (rs != null) {
@@ -133,7 +128,6 @@ public class MemberDao extends SuperDao{
                 if (conn != null) {
                     conn.close();
                 }
-
             } catch (Exception ex) {
                 ex.printStackTrace();
             }
@@ -147,6 +141,7 @@ public class MemberDao extends SuperDao{
         String sql = "delete from members where id = ? ";
         PreparedStatement pstmt = null;
         Connection conn = null;
+
         try {
             conn = super.getConnection();
             pstmt = conn.prepareStatement(sql);
@@ -174,6 +169,7 @@ public class MemberDao extends SuperDao{
                 ex.printStackTrace();
             }
         }
+
         return cnt;
     }
 
@@ -182,7 +178,6 @@ public class MemberDao extends SuperDao{
         PreparedStatement pstmt = null;
         ResultSet rs = null;
         Connection conn = null;
-
         String sql = "select * from members order by name asc"; //일반적인 변수 선언이라서 try, catch 구문에 넣지 않는다.
 
         try {
@@ -195,7 +190,6 @@ public class MemberDao extends SuperDao{
 //                System.out.println(rs.getInt(7));
 //                System.out.println(rs.getString("id"));
 //                System.out.println(rs.getString("gender"));
-
                 Member bean = new Member();
                 bean.setId(rs.getString("id"));
                 bean.setName(rs.getString("name"));
@@ -209,10 +203,8 @@ public class MemberDao extends SuperDao{
 
                 members.add(bean);
             }
-
         } catch (Exception ex) {
             ex.printStackTrace();
-
         } finally {
             try {
                 if (rs != null) {
@@ -224,11 +216,11 @@ public class MemberDao extends SuperDao{
                 if (conn != null) {
                     conn.close();
                 }
-
             } catch (Exception ex) {
                 ex.printStackTrace();
             }
         }
+
         return members;
     }
 
@@ -237,9 +229,7 @@ public class MemberDao extends SuperDao{
         PreparedStatement pstmt = null;
         ResultSet rs = null;
         Connection conn = null;
-
         String sql = "select * from members where gender = ? ";
-
         List<Member> members = new ArrayList<Member>();
 
         try {
@@ -290,7 +280,6 @@ public class MemberDao extends SuperDao{
         PreparedStatement pstmt = null;
         ResultSet rs = null;
         Member bean = null; //찾고자하는 회원의 정보
-
         String sql = "select * from members where id = ? "; //'0번째'가 아닌 '1번째' 물음표.
 
         try { //정형화 되어있어서 복사하면 된다.
@@ -312,10 +301,8 @@ public class MemberDao extends SuperDao{
                 bean.setAddress(rs.getString("address"));
                 bean.setManager(rs.getString("manager"));
             }
-
         } catch (Exception ex) {
             ex.printStackTrace();
-
         } finally {
             try {
                 if (rs != null) {
@@ -331,6 +318,7 @@ public class MemberDao extends SuperDao{
                 ex.printStackTrace();
             }
         }
+
         return bean;
     }
 }

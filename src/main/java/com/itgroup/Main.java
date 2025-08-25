@@ -7,7 +7,7 @@ public class Main {
         Scanner scan = new Scanner(System.in);
         DataManager manager = new DataManager();
 
-        while(true){
+        while(true){ // 이 안의 코드는 무한히 반복됩니다.
             System.out.println("메뉴 선택");
             System.out.println("0:종료, 1:목록 조회, 2:가입, 3:수정, 4:총회원수, 5:탈퇴, 6:회원정보, 7:성별조회");
             System.out.println("11:게시물 전체, 12:등록, 13:수정, 14:전체 건수, 15:삭제, 16:1건정보, 17:짝수만 조회"); //HTML 문서 각 1개

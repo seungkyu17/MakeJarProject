@@ -71,6 +71,7 @@ public class DataManager {
         String id = "yusin";
         int cnt = -1;
         cnt = mdao.deleteData(id);
+
         if (cnt == -1) {
             System.out.println("회원 탈퇴 실패(접속, 네트워크 오류)");
         } else if (cnt == 0) {
@@ -78,13 +79,13 @@ public class DataManager {
         } else if (cnt > 0) {
             System.out.println("회원 탈퇴 완료");
         } else {
-
         }
     }
 
     public void selectAll() { //모든 회원 정보 조회
         List<Member> members = mdao.selectAll();
         System.out.println("이름\t급여\t주소");
+
         for (Member bean : members) {
             String name = bean.getName();
             int salary = bean.getSalary();
@@ -97,6 +98,7 @@ public class DataManager {
     public void getSize() { //몇 명의 회원인지 조회하는 구문입니다.
         int cnt = mdao.getSize();
         String message;
+
         if (cnt == 0) {
             message = "검색된 회원이 존재하지 않습니다.";
         } else {
@@ -108,7 +110,11 @@ public class DataManager {
     public void findByGender() {
         String gender = "여자";
         List<Member> mydata = mdao.findByGender(gender);
-        //여기서 출력
+
+        for (Member bean : mydata) {
+            String message = bean.getName() + "의 성별은 " + bean.getGender() + "입니다.";
+            System.out.println(message);
+        } //여기서 출력
     }
 
     public void updateData() {
@@ -152,6 +158,7 @@ public class DataManager {
         List<Board> boardList = bdao.selectAll();
 
         System.out.println("글번호\t작성자\t글제목\t글내용");
+
         for(Board bean : boardList){
             int no = bean.getNo();
             String writer = bean.getWriter();
@@ -159,6 +166,7 @@ public class DataManager {
             String content = bean.getContent();
             String message = no + "\t" + writer + "\t" + subject + "\t" + content;
             //여기서 목록 출력
+            System.out.println(message);
         }
     }
 
@@ -167,6 +175,7 @@ public class DataManager {
         List<Board> boardList = bdao.selectAll();
 
         System.out.println("글번호\t작성자\t글제목\t글내용");
+
         for(Board bean : boardList){
             int no = bean.getNo();
             String writer = bean.getWriter();
